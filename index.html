@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2026 四個男人・雪國探險</title>
+  <!-- 引入 Noto Serif TC (標題) 與 Noto Sans TC (內文) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>
+    :root {
+      /* 日式極簡色系 */
+      --color-primary: #77a2b5;
+      /* 主色：沈穩藍灰 */
+      --color-accent: #d4886a;
+      /* 點綴：低飽和暖橘 (美食) */
+      --color-transport: #94a3b8;
+      /* 交通：岩石灰 */
+      --color-shop: #8e7cc3;
+      /* 購物：桔梗紫 */
+      --color-text: #4a4a4a;
+      /* 文字：深灰 */
+      --color-text-light: #888888;
+
+      --bg-body: #f7f9fa;
+      --bg-card: #ffffff;
+      --bg-food: #fffbf7;
+      --bg-story: #f4f8fa;
+      /* 故事框背景 */
+
+      --spacing-unit: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--color-text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 容器 */
+    .page-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    @media (min-width: 601px) {
+      .page-container {
+        margin: 40px auto;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.03);
+        border-radius: 12px;
+      }
+
+      body {
+        background-color: #eef2f5;
+      }
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 60px 24px 30px;
+      background: #fff;
+    }
+
+    h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 2rem;
+      color: var(--color-primary);
+      margin: 0 0 12px 0;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    header p {
+      font-size: 0.75rem;
+      color: var(--color-text-light);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .weather-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 20px;
+      padding: 6px 16px;
+      background-color: #f0f4f8;
+      color: var(--color-primary);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .weather-badge i {
+      margin-right: 6px;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eee;
+      width: 100%;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      padding: 0 var(--spacing-unit);
+      margin: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 24px;
+    }
+
+    nav ul::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav li {
+      padding: 16px 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 0.95rem;
+      color: var(--color-text-light);
+      white-space: nowrap;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav li.active {
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    nav li.active::after {
+      content: '';
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      background-color: var(--color-primary);
+      border-radius: 50%;
+    }
+
+    /* Content */
+    .content-area {
+      padding: 24px 20px 40px;
+      opacity: 0;
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .section-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.4rem;
+      color: var(--color-text);
+      margin: 0 0 32px 0;
+      text-align: center;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 2px;
+      background: var(--color-primary);
+      margin: 12px auto 0;
+      opacity: 0.3;
+    }
+
+    /* Timeline (Updated for spacing) */
+    .timeline-wrapper {
+      position: relative;
+      padding-left: 0;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 65px;
+      /* 右移，讓出空間給時間文字 */
+      top: 15px;
+      bottom: 0;
+      width: 2px;
+      background: #eef2f5;
+      z-index: 0;
+      border-radius: 2px;
+    }
+
+    .itinerary-item {
+      display: flex;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Time Column (Updated) */
+    .time-col {
+      width: 60px;
+      /* 加寬 */
+      flex-shrink: 0;
+      text-align: right;
+      padding-right: 12px;
+    }
+
+    .time-text {
+      font-family: "Noto Sans TC", sans-serif;
+      font-weight: 700;
+      color: var(--color-text);
+      font-size: 0.85rem;
+      line-height: 1;
+      margin-top: 18px;
+    }
+
+    /* Content Column (Updated) */
+    .content-col {
+      flex-grow: 1;
+      min-width: 0;
+      padding-left: 22px;
+      /* 增加左側間距，避開圓點 */
+    }
+
+    /* --- 卡片設計 --- */
+    .daily-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .daily-card:active {
+      transform: scale(0.98);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+      line-height: 1.6;
+      margin-left: 34px;
+      margin-bottom: 8px;
+    }
+
+    /* 卡片類型顏色 */
+    .daily-card.type-spot {
+      border-left: 4px solid var(--color-primary);
+    }
+
+    .daily-card.type-spot .card-icon {
+      color: var(--color-primary);
+    }
+
+    .daily-card.type-food {
+      border-left: 4px solid var(--color-accent);
+      background-color: var(--bg-food);
+    }
+
+    .daily-card.type-food .card-icon {
+      color: var(--color-accent);
+    }
+
+    .daily-card.type-transport {
+      border-left: 4px solid var(--color-transport);
+      background-color: #f8fafc;
+      padding: 14px 16px;
+    }
+
+    .daily-card.type-transport .card-icon {
+      color: var(--color-transport);
+    }
+
+    .transport-detail {
+      margin-left: 34px;
+      font-size: 0.9rem;
+      color: #555;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 故事/攻略框 */
+    .story-box {
+      margin-top: 12px;
+      margin-left: 34px;
+      padding: 12px;
+      background-color: var(--bg-story);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: #556677;
+      line-height: 1.6;
+      display: flex;
+      gap: 10px;
+    }
+
+    .story-icon {
+      color: var(--color-primary);
+      font-size: 0.9rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* 標籤 */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: 8px;
+      vertical-align: middle;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    .tag.eat {
+      background-color: var(--color-accent);
+      box-shadow: 0 2px 4px rgba(212, 136, 106, 0.3);
+    }
+
+    .tag.buy {
+      background-color: var(--color-shop);
+      box-shadow: 0 2px 4px rgba(142, 124, 195, 0.3);
+    }
+
+    .text-highlight-eat {
+      color: #c05621;
+      font-weight: 700;
+    }
+
+    .text-highlight-buy {
+      color: #6b4c9a;
+      font-weight: 700;
+    }
+
+    .location-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #666;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* 食物資訊 */
+    .food-meta {
+      margin-left: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+    }
+
+    /* Time Dot (Updated Position) */
+    .time-dot {
+      position: absolute;
+      left: 66px;
+      /* 右移，對齊新的線條位置 (65px線中心) */
+      top: 22px;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .itinerary-item:has(.type-spot) .time-dot {
+      border-color: var(--color-primary);
+    }
+
+    .itinerary-item:has(.type-food) .time-dot {
+      border-color: var(--color-accent);
+    }
+
+    .itinerary-item:has(.type-transport) .time-dot {
+      border-color: var(--color-transport);
+      background: var(--color-transport);
+      border: none;
+      width: 8px;
+      height: 8px;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .info-block {
+      padding-bottom: 24px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .info-block:last-child {
+      border-bottom: none;
+    }
+
+    .info-block h3 {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.1rem;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .info-item {
+      margin-bottom: 16px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 1rem;
+      color: var(--color-text);
+    }
+
+    .info-link {
+      color: var(--color-text);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--color-text-light);
+    }
+
+    /* Map Card */
+    .map-card {
+      display: block;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .map-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--color-primary);
+      opacity: 0.5;
+    }
+
+    .map-day {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.1rem;
+      color: var(--color-text);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .map-route {
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+      line-height: 1.6;
+    }
+
+    .map-action {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--color-primary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* PK Table Style */
+    .pk-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+
+    .pk-table th {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 2px solid #eee;
+      color: var(--color-text-light);
+      font-weight: 500;
+    }
+
+    .pk-table td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      color: var(--color-text);
+    }
+
+    .pk-table td.price {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pk-table .total-row td {
+      border-top: 2px solid var(--color-primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding-top: 16px;
+    }
+
+    .pk-badge-no {
+      display: inline-block;
+      background: #e53e3e;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .pk-badge-yes {
+      display: inline-block;
+      background: #38a169;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    .note-box {
+      background-color: #fff8e1;
+      border-left: 4px solid #ffc107;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #555;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .note-box i {
+      color: #ffc107;
+      margin-top: 3px;
+      font-size: 1.1rem;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-container">
+
+    <header>
+      <h1>四個男人・雪國探險</h1>
+      <p>2026 WINTER • SENDAI & YAMAGATA</p>
+      <div class="weather-badge">
+        <i class="fas fa-snowflake"></i> 預測氣溫 -5°C ~ 3°C
+      </div>
+    </header>
+
+    <nav>
+      <ul>
+        <li class="active" onclick="showTab('info')">行前</li>
+        <li onclick="showTab('transport')">交通</li>
+        <li onclick="showTab('day1')">Day1</li>
+        <li onclick="showTab('day2')">Day2</li>
+        <li onclick="showTab('day3')">Day3</li>
+        <li onclick="showTab('day4')">Day4</li>
+        <li onclick="showTab('day5')">Day5</li>
+        <li onclick="showTab('day6')">Day6</li>
+        <li onclick="showTab('map')">地圖</li>
+      </ul>
+    </nav>
+
+    <!-- INFO TAB -->
+    <div id="info" class="tab-content active content-area">
+      <h2 class="section-title">行前資訊</h2>
+      <div class="info-grid">
+        <div class="info-block">
+          <h3>航班資訊 (台灣虎航)</h3>
+          <div class="info-item">
+            <span class="info-label">去程 1/21 (三) IT772</span>
+            <div class="info-value">高雄 13:25 ➝ 仙台 17:55</div>
+          </div>
+          <div class="info-item">
+            <span class="info-label">回程 1/26 (一) IT773</span>
+            <div class="info-value">仙台 18:50 ➝ 高雄 22:30</div>
+          </div>
+        </div>
+        <div class="info-block">
+          <h3>住宿安排</h3>
+          <div class="info-item">
+            <span class="info-label">1/21, 1/25 (仙台)</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Sendai" target="_blank"
+              class="info-link">相鐵 Fresa Inn 仙台</a>
+          </div>
+          <div class="info-item">
+            <span class="info-label">1/22 (銀山溫泉)</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Ginzan+Onsen+Kosekiya+Bekkan" target="_blank"
+              class="info-link">古勢起屋別館</a>
+          </div>
+          <div class="info-item">
+            <span class="info-label">1/23 (藏王溫泉)</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Zao+Onsen+Wald+Berg" target="_blank"
+              class="info-link">Wald Berg</a>
+          </div>
+          <div class="info-item">
+            <span class="info-label">1/24 (山形站前)</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Metropolitan+Yamagata" target="_blank"
+              class="info-link">大都會大飯店 山形</a>
+          </div>
+        </div>
+
+        <!-- 新增行李攻略區塊 -->
+        <div class="info-block" style="background:#f0f7ff; padding:16px; border-radius:8px; border:1px solid #cce0ff;">
+          <h3 style="margin-top:0;"><i class="fas fa-suitcase-rolling"></i> 大行李攻略 (建議全程攜帶)</h3>
+          <div style="font-size:0.9rem; color:#445566;">
+            <p style="margin:0 0 8px 0;">由於您的飯店安排位置極佳，<strong>不需使用宅急便</strong>，利用車站與飯店寄放更省錢方便：</p>
+            <ul style="padding-left:20px; margin:0;">
+              <li style="margin-bottom:6px;"><strong>Day 2 (狐狸村)：</strong> 早上寄放於「仙台站」置物櫃，中午回來取件再轉車。</li>
+              <li style="margin-bottom:6px;"><strong>Day 3 (藏王)：</strong> 全程攜帶，抵達藏王巴士站後，飯店接駁車會載運行李。</li>
+              <li style="margin-bottom:6px;"><strong>Day 4 (山寺/米澤)：</strong> <span
+                  style="color:#e53e3e; font-weight:bold;">關鍵省錢點！</span>抵達山形站後，直接拖去今晚入住的「大都會飯店」櫃檯免費寄放
+                (與車站直結)，省下置物櫃費用與找空位的麻煩。</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TRANSPORT TAB -->
+    <div id="transport" class="tab-content content-area">
+      <h2 class="section-title">交通費用試算</h2>
+      <div class="note-box">
+        <i class="fas fa-coins"></i>
+        <div>
+          <strong>全程交通預算：約 ¥15,600</strong><br>
+          此表為依據行程規劃的單程車資總和（含新幹線指定席與藏王巴士）。建議全程使用 IC 卡 (Suica) 或於車站直接購票。
+        </div>
+      </div>
+      <div class="daily-card">
+        <div class="card-header">
+          <div class="card-icon"><i class="fas fa-list-ul"></i></div>
+          <div class="card-title">每日車資明細</div>
+        </div>
+        <table class="pk-table">
+          <thead>
+            <tr>
+              <th>日程</th>
+              <th>路線內容</th>
+              <th style="text-align:right">費用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>D1</td>
+              <td>仙台機場線</td>
+              <td class="price">¥660</td>
+            </tr>
+            <tr>
+              <td>D2</td>
+              <td>仙台-白石來回 + 往大石田(含新幹線)</td>
+              <td class="price">¥4,480</td>
+            </tr>
+            <tr>
+              <td>D3</td>
+              <td>大石田-山形(新幹線) + 藏王巴士</td>
+              <td class="price">¥2,770</td>
+            </tr>
+            <tr>
+              <td>D4</td>
+              <td>藏王巴士 + 山寺/米澤移動(含新幹線)</td>
+              <td class="price">¥5,020</td>
+            </tr>
+            <tr>
+              <td>D5</td>
+              <td>山形-仙台 + 松島海岸來回</td>
+              <td class="price">¥2,010</td>
+            </tr>
+            <tr>
+              <td>D6</td>
+              <td>仙台機場線</td>
+              <td class="price">¥660</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">總計 (不含計程車)</td>
+              <td class="price" style="color:#38a169">¥15,600</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding: 12px; font-size: 0.85rem; color: #666; background: #f9f9f9; border-top: 1px solid #eee;">
+          <i class="fas fa-info-circle"></i> <strong>備註：</strong> Day 2 前往狐狸村計程車資另計，單程約 ¥4,500 (4人分攤約 ¥1,125/人)。
+        </div>
+      </div>
+      <div class="daily-card type-transport">
+        <div class="card-header">
+          <div class="card-icon"><i class="fas fa-ticket-alt"></i></div>
+          <div class="card-title">推薦：仙台一日券 (Sendai Area Pass)</div>
+        </div>
+        <div class="card-desc">
+          <strong>售價 ¥1,320</strong><br>
+          若想省去買票麻煩並留作紀念，可於 Day 5 使用。涵蓋「仙台-松島」往返及市區交通，雖然與單買價差不大，但包含一張實體紀念卡片。
+        </div>
+      </div>
+      <div class="daily-card type-spot">
+        <div class="card-header">
+          <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+          <div class="card-title">支付建議</div>
+        </div>
+        <div class="card-desc">
+          <strong>Suica / IC 卡</strong><br>
+          本行程 95% 的交通工具（含 JR、仙台機場線、地鐵、部分巴士）皆可刷卡。
+          <ul>
+            <li>iPhone：錢包 App 直接加入 Suica。</li>
+            <li>Android：建議攜帶實體卡片。</li>
+            <li>藏王/狐狸村巴士、計程車：建議準備現金。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP TAB -->
+    <div id="map" class="tab-content content-area">
+      <h2 class="section-title">導航地圖</h2>
+      <iframe
+        style="width:100%; height:200px; border:0; border-radius:12px; margin-bottom:24px; filter: grayscale(20%); opacity:0.8;"
+        src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d1590000.0!2d140.5!3d38.3!3m2!1i1024!2i768!4f13.1!5e0!3m2!1szh-TW!2stw!4v1700000000000!5m2!1szh-TW!2stw"
+        allowfullscreen="" loading="lazy"></iframe>
+      <a href="https://www.google.com/maps/dir/Sendai+Airport/Sotetsu+Fresa+Inn+Sendai/Tanya+Zenjirou+Sendai+Station/Don+Quijote+Sendai+Station"
+        target="_blank" class="map-card"><span class="map-day">Day 1 (1/21)</span>
+        <div class="map-route">機場 ➝ 飯店 ➝ 善治郎 ➝ 唐吉軻德</div>
+        <div class="map-action">開啟 Google Maps <i class="fas fa-location-arrow"></i></div>
+      </a>
+      <a href="https://www.google.com/maps/dir/Sotetsu+Fresa+Inn+Sendai/Shiroishi+Station/Zao+Fox+Village/Shiroishi+Station/Sendai+Station/Yamagata+Station/Oishida+Station/Ginzan+Onsen+Kosekiya+Bekkan"
+        target="_blank" class="map-card"><span class="map-day">Day 2 (1/22)</span>
+        <div class="map-route">仙台 ➝ 狐狸村 ➝ 銀山溫泉</div>
+        <div class="map-action">開啟 Google Maps <i class="fas fa-location-arrow"></i></div>
+      </a>
+      <a href="https://www.google.com/maps/dir/Ginzan+Onsen/Oishida+Station/Yamagata+Station/Zao+Onsen+Wald+Berg/Jingisukan+Robata/Zao+Ropeway"
+        target="_blank" class="map-card"><span class="map-day">Day 3 (1/23)</span>
+        <div class="map-route">銀山 ➝ 藏王溫泉 ➝ 樹冰點燈</div>
+        <div class="map-action">開啟 Google Maps <i class="fas fa-location-arrow"></i></div>
+      </a>
+      <a href="https://www.google.com/maps/dir/Zao+Onsen/Yamagata+Station/Yamadera/Gyu-nabe+Ooki+Yonezawa/Uesugi+Shrine/Hotel+Metropolitan+Yamagata"
+        target="_blank" class="map-card"><span class="map-day">Day 4 (1/24)</span>
+        <div class="map-route">藏王 ➝ 山寺 ➝ 米澤牛 ➝ 山形</div>
+        <div class="map-action">開啟 Google Maps <i class="fas fa-location-arrow"></i></div>
+      </a>
+      <a href="https://www.google.com/maps/dir/Sotetsu+Fresa+Inn+Sendai/Matsushima+Kaigan+Station/Zuiganji/Matsushima+Fish+Market/Godaido/Sotetsu+Fresa+Inn+Sendai"
+        target="_blank" class="map-card"><span class="map-day">Day 5 (1/25)</span>
+        <div class="map-route">仙台 ➝ 瑞嚴寺 ➝ 魚市場 ➝ 五大堂</div>
+        <div class="map-action">開啟 Google Maps <i class="fas fa-location-arrow"></i></div>
+      </a>
+      <a href="https://www.google.com/maps/dir/Sotetsu+Fresa+Inn+Sendai/Sendai+Morning+Market/AER/Hokushin+Sushi+Sendai/Sendai+Airport"
+        target="_blank" class="map-card"><span class="map-day">Day 6 (1/26)</span>
+        <div class="map-route">朝市 ➝ 購物 ➝ 壽司 ➝ 機場</div>
+        <div class="map-action">開啟 Google Maps <i class="fas fa-location-arrow"></i></div>
+      </a>
+    </div>
+
+    <!-- DAY 1 -->
+    <div id="day1" class="tab-content content-area">
+      <h2 class="section-title">Day 1 (三) 初抵仙台</h2>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">17:55</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-plane-arrival"></i></div>
+                <div class="card-title">抵達仙台機場 (SDJ)</div>
+              </div>
+              <div class="transport-detail"><i class="fas fa-train"></i> 機場線 18:35 發 ➝ 19:02 著</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">19:10</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-hotel"></i></div>
+                <div class="card-title">相鐵 Fresa Inn 仙台</div>
+              </div>
+              <div class="card-desc">Check-in，西口步行5分鐘。</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">19:45</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Tanya+Zenjirou+Sendai+Station" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="card-title">善治郎 (站前本店) <span class="tag eat">必吃</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍站前步行2分</span> 仙台名物 <span
+                  class="text-highlight-eat">厚切牛舌</span>。</div>
+              <div class="food-meta"><span><i class="fas fa-yen-sign"></i> 2,500+</span><span><i
+                    class="fas fa-user-clock"></i> 需排隊</span></div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-book-open"></i></div>
+                <div><strong>牛舌起源：</strong><br>二戰後物資短缺，廚師佐野啟四郎為了充分利用食材，將西方燉牛舌改良為炭烤，意外成為仙台代表美食。</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">21:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-shopping-basket"></i></div>
+                <div class="card-title">唐吉軻德 採買</div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍商店街內</span> 購買零食、暖暖包、休足時間、輕便雨衣。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div id="day2" class="tab-content content-area">
+      <h2 class="section-title">Day 2 (四) 狐狸與溫泉</h2>
+      <div class="note-box">
+        <i class="fas fa-suitcase"></i>
+        <div>
+          <strong>行李攻略</strong><br>
+          今日採取「仙台寄放、輕裝來回」策略。下午抵達大石田站後，再將大行李寄放於該站，僅帶過夜包進銀山溫泉。
+        </div>
+      </div>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">07:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Soba+no+Kanda+Touichiya" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bowl-rice"></i></div>
+                <div class="card-title">Soba no Kanda</div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍站前步行3分</span> 站食蕎麥麵，快速解決早餐。</div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">08:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">仙台 ➝ 白石</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">
+                <span style="color:var(--color-primary); font-weight:bold; display:block; margin-bottom:4px;">★
+                  出發前請將大行李寄放仙台站</span>
+                <div>JR 東北本線 08:00 發 ➝ 08:48 著</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">09:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-taxi"></i></div>
+                <div class="card-title">計程車 ➝ 狐狸村</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">約 20 分鐘 (單程 4,500円)</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">09:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-paw"></i></div>
+                <div class="card-title">藏王狐狸村</div>
+              </div>
+              <div class="card-desc">被百隻狐狸包圍的雪地體驗。</div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-exclamation-circle"></i></div>
+                <div><strong>安全攻略：</strong><br>狐狸會咬晃動的物體！請將掛飾、塑膠袋收好。<br><span style="color:var(--color-accent)">*請於
+                    10:50 前預約回程計程車。</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">12:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Date+no+Gyutan+Honpo+Sendai+Station"
+              target="_blank" class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-box-open"></i></div>
+                <div class="card-title">伊達牛舌便當 <span class="tag eat">必吃</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍仙台站內</span> 外帶至車上享用。<br><span
+                  style="color:var(--color-primary); font-weight:bold;">★ 記得取回大行李再上車！</span></div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">13:01</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">仙台 ➝ 山形 ➝ 大石田</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.8;">
+                <strong>1. JR 仙山線 (快速)</strong><br>13:01 仙台發 ➝ 14:15 山形著
+                <span style="color:var(--color-primary); font-size:0.85rem; display:block; margin:4px 0;"><i
+                    class="fas fa-exchange-alt"></i> 山形站轉乘 (空檔約29分)</span>
+                <strong>2. 山形新幹線 (Tsubasa 139)</strong><br>14:44 山形發 ➝ 15:16 大石田著
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">15:25</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-suitcase"></i></div>
+                <div class="card-title">大石田站 寄放行李</div>
+              </div>
+              <div class="card-desc">抵達後利用轉乘空檔，請迅速將大行李寄放於車站置物櫃或人工窗口，<span
+                  style="color:var(--color-primary); font-weight:bold;">僅攜帶輕便過夜包</span>前往銀山溫泉。</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">15:45</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bus"></i></div>
+                <div class="card-title">旅館接駁車 (需預約)</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">
+                <span style="color:var(--color-primary); font-weight:bold;">古勢起屋別館專車</span><br>
+                <span style="color:#d4886a; font-weight:bold;">★ 15:45 準時搭乘</span><br>
+                請於大石田站前集合搭乘 (車程約 40 分)。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">16:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-hot-tub-person"></i></div>
+                <div class="card-title">銀山溫泉 Check-in</div>
+              </div>
+              <div class="card-desc">入住後剛好是傍晚藍調時間 (Blue Hour)，欣賞大正浪漫街道的絕美景色。</div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-film"></i></div>
+                <div><strong>阿信的故事：</strong><br>經典日劇《阿信》中，幼年阿信與母親在雪中重逢的場景即在此拍攝，使得這座溫泉街聲名大噪。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">18:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="card-title">飯店晚餐 (一泊二食)</div>
+              </div>
+              <div class="card-desc">享用旅館精心準備的溫泉會席料理，品嚐山形牛與在地時令食材的美味。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div id="day3" class="tab-content content-area">
+      <h2 class="section-title">Day 3 (五) 藏王樹冰</h2>
+      <div class="note-box">
+        <i class="fas fa-suitcase"></i>
+        <div><strong>行李接力</strong><br>從銀山溫泉下來後，記得先在「大石田站」領回大行李。抵達山形站後，<span
+            style="color:#c05621; font-weight:bold;">直接攜帶行李轉乘巴士前往藏王溫泉</span>，抵達巴士總站後，飯店接駁車會協助載運行李至飯店。</div>
+      </div>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">07:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-coffee"></i></div>
+                <div class="card-title">飯店早餐 (一泊二食)</div>
+              </div>
+              <div class="card-desc">享用豐盛的日式定食早餐，補充滿滿元氣後準備退房，把握最後時間在溫泉街散步。</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">09:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Haikarasan-dori+Ginzan+Onsen" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bread-slice"></i></div>
+                <div class="card-title">Haikara-san (はいからさん)</div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍溫泉街內</span> 9點開門準時搶購！名物 <span
+                  class="text-highlight-eat">咖哩麵包</span> 當作車上點心。</div>
+              <div class="food-meta"><span><i class="fas fa-clock"></i> 09:00 - 18:00</span></div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">10:20</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bus"></i></div>
+                <div class="card-title">飯店接駁車 (出發)</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">
+                <span style="color:var(--color-primary); font-weight:bold;">上車地點：銀山溫泉街</span><br>
+                <span style="color:#d4886a; font-weight:bold;">★ 10:20 準時發車</span><br>
+                前往大石田站 (車程約 40 分)。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">11:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-suitcase"></i></div>
+                <div class="card-title">取回行李 (大石田站)</div>
+              </div>
+              <div class="card-desc">抵達車站後，請務必先從置物櫃取回大行李，準備搭乘新幹線。</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">11:27</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">大石田 ➝ 山形</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">
+                <div>新幹線 Tsubasa 140號 ➝ 12:03 著</div>
+                <span style="font-size:0.85rem; color:#666;">(銜接 10:20 接駁車的最佳班次)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">12:10</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hirata+Bokujo+Yamagata+Station" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="card-title">平田牧場 (山形站店) <span class="tag eat">午餐</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍山形站直結</span> 山形知名的金華豬炸豬排。<br><span
+                  style="color:var(--color-primary); font-weight:bold;">★ 吃飽後請攜帶大行李前往搭乘巴士</span></div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">13:20</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bus"></i></div>
+                <div class="card-title">山形 ➝ 藏王溫泉</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">
+                <div>山交巴士 (約40分)</div>
+                <span style="font-size:0.85rem; color:#666;">*行李可帶上巴士。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">14:10</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-hotel"></i></div>
+                <div class="card-title">Wald Berg</div>
+              </div>
+              <div class="card-desc">辦理入住。<br><span
+                  style="color:var(--color-accent); font-weight:700; background:rgba(212, 136, 106, 0.1); padding:4px 8px; border-radius:4px; display:inline-block; margin-top:6px; line-height:1.6;"><i
+                    class="fas fa-phone-volume"></i> 抵達藏王巴士站後，聯絡孟欣的姊姊，請她協助聯繫飯店派出接駁車 (含行李接送)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">17:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-snowflake"></i></div>
+                <div class="card-title">樹冰巡航 (Night Cruiser)</div>
+              </div>
+              <div class="card-desc">搭乘雪上車近距離觀賞點燈後的樹冰怪獸。<br><span style="font-size:0.85rem; color:#666;">*乘車處：藏王纜車山麓線
+                  (步行約5分)</span></div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-info-circle"></i></div>
+                <div><strong>Ice Monsters：</strong><br>樹冰形成需要三個嚴苛條件：針葉樹、強西風帶來的過冷水滴、以及穩定的積雪，全球罕見。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">18:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Otoyare+Zao+Onsen" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="card-title">音茶屋 (Otoyare) <span class="tag eat">晚餐</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍步行約8-10分</span> 營業至深夜的文青風餐酒館。<br>推薦 <span
+                  class="text-highlight-eat">山形牛飯</span> 與 <span class="text-highlight-eat">湯咖哩</span>。</div>
+              <div class="food-meta"><span><i class="fas fa-clock"></i> 營業至 22:00</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div id="day4" class="tab-content content-area">
+      <h2 class="section-title">Day 4 (六) 山寺與米澤牛</h2>
+      <div class="note-box">
+        <i class="fas fa-suitcase"></i>
+        <div><strong>行李提醒 (省錢版)</strong><br>抵達山形站後，請先去今晚入住的<span style="font-weight:bold; color:#d4886a;">「大都會飯店」櫃檯寄放行李
+            (免費)</span>，不需要使用車站付費置物櫃。</div>
+      </div>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">08:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-mountain"></i></div>
+                <div class="card-title">藏王纜車 (樹冰)</div>
+              </div>
+              <div class="card-desc">前往地藏山頂站，俯瞰壯闊的白色樹冰原。</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">10:20</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bus"></i></div>
+                <div class="card-title">藏王 ➝ 山形</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">
+                <div>搭乘巴士下山 (約40分)</div>
+                <div style="margin-top:4px;">抵達山形站後，<span style="color:#d4886a; font-weight:bold;">前往飯店寄放行李</span>。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">11:32</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">山形 ➝ 山寺</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">仙山線 11:32 發 ➝ 11:51 著</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">12:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-gopuram"></i></div>
+                <div class="card-title">立石寺 (山寺)</div>
+              </div>
+              <div class="card-desc">挑戰千階梯，欣賞如水墨畫般的雪景。</div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-shoe-prints"></i></div>
+                <div><strong>1015階的修行：</strong><br>詩人松尾芭蕉在此留下名句：「閑さや岩にしみ入る蝉の声」。階梯雖多，但每登一階煩惱便消一分。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">14:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Taimen+Ishi+Yamadera" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="card-title">對面石 (Taimen Ishi)</div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍山寺登山口</span> 絕景蕎麥麵，面對五大堂的絕佳視野。</div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">15:14</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">山寺 ➝ 米澤</div>
+              </div>
+              <div class="transport-detail" style="display:block; line-height:1.6;">
+                <div>回山形轉乘新幹線</div>
+                <div>16:31 抵達米澤</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">16:45</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Gyu-nabe+Ooki+Yonezawa" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="card-title">牛鍋 Ooki <span class="tag eat">必吃</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍米澤站前</span> 日本三大和牛 <span
+                  class="text-highlight-eat">米澤牛</span> 壽喜燒。</div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">20:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot" style="border-left-color: #38a169;">
+              <div class="card-header">
+                <div class="card-icon" style="color: #38a169;"><i class="fas fa-check-circle"></i></div>
+                <div class="card-title">大都會山形 Check-in</div>
+              </div>
+              <div class="card-desc"><span style="color:var(--color-primary); font-weight:bold;">★
+                  取回行李辦理入住</span><br>從飯店櫃檯取回早上寄放的行李，直接進房休息。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 5 -->
+    <div id="day5" class="tab-content content-area">
+      <h2 class="section-title">Day 5 (日) 松島散策</h2>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">08:40</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-coffee"></i></div>
+                <div class="card-title">山形站 買早餐</div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍車站 2F/1F</span> 推薦以下幾家方便外帶：<br>1. <strong>Vie De
+                  France</strong> (2F)：現烤麵包，07:00 開。<br>2. <strong>NewDays</strong> (2F 改札口旁)：飯糰、三明治。<br>3.
+                <strong>FamilyMart</strong> (東口 1F)：品項最豐富。<br><span style="font-size:0.85rem; color:#666;">*Lawson
+                  距離較遠，不建議前往。</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">09:08</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">山形 ➝ 仙台</div>
+              </div>
+              <div class="transport-detail">仙山線 09:08 發 (約80分) ➝ 10:28 著</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">10:40</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot" style="border-left-color: #8e7cc3;">
+              <div class="card-header">
+                <div class="card-icon" style="color: #8e7cc3;"><i class="fas fa-ticket-alt"></i></div>
+                <div class="card-title">購買仙台一日券 & 寄行李</div>
+              </div>
+              <div class="card-desc"><strong>1. 購買票券：</strong> 2F 自動售票機憑護照購買 Sendai Area Pass (¥1,320)。<br><strong>2.
+                  寄放行李：</strong> 先去飯店 (Fresa Inn) 寄放行李，一身輕便去松島。</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">11:31</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">仙台 ➝ 松島海岸</div>
+              </div>
+              <div class="transport-detail">仙石線 11:31 發 ➝ 12:09 著</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">12:20</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-monument"></i></div>
+                <div class="card-title">瑞嚴寺 (國寶)</div>
+              </div>
+              <div class="card-desc">伊達政宗菩提寺，參道杉木林極美。<br><span
+                  style="font-size:0.9rem; color:#e53e3e; font-weight:bold; background:rgba(229, 62, 62, 0.1); padding:2px 6px; border-radius:4px;"><i
+                    class="fas fa-exclamation-circle"></i> 冬季 15:30 關門 (最後入場 15:00)</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">14:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Matsushima+Fish+Market" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-fish"></i></div>
+                <div class="card-title">松島魚市場 <span class="tag eat">午餐</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍步行約10分</span> 參拜完來吃海鮮！推薦 <span
+                  class="text-highlight-eat">牡蠣漢堡</span> 與 <span class="text-highlight-eat">烤牡蠣吃到飽</span>。</div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-water"></i></div>
+                <div><strong>海之牛奶：</strong><br>松島海灣浮游生物豐富，這裡的牡蠣雖小但鮮味濃縮，冬季正是最肥美的季節。</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">15:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-camera-retro"></i></div>
+                <div class="card-title">五大堂 (夕陽)</div>
+              </div>
+              <div class="card-desc">吃飽後散步至對面的五大堂，走過紅色透橋，欣賞松島灣的日落絕景。</div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-bridge"></i></div>
+                <div><strong>透橋傳說：</strong><br>橋面間隙可以直接看到海水，旨在讓參拜者在過橋時集中精神、淨化心靈。傳說這也是測驗勇氣與緣分的橋。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">16:44</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">松島 ➝ 仙台</div>
+              </div>
+              <div class="transport-detail">16:44 發 ➝ 17:22 著 (日落後返程)</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">19:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hachi+Sendai+Station" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="card-title">Hachi (仙台駅店) <span class="tag eat">必吃</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍仙台站3F</span> 日式洋食，第一名拿坡里義大利麵。</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 6 -->
+    <div id="day6" class="tab-content content-area">
+      <h2 class="section-title">Day 6 (一) 返程</h2>
+      <div class="timeline-wrapper">
+        <div class="timeline-line"></div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">09:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Shouka+Sendai+Morning+Market" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bowl-food"></i></div>
+                <div class="card-title">Shouka 海鮮丼</div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍仙台朝市內</span> 新鮮直送，只要 500 円起。</div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">10:30</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-spot">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-bag-shopping"></i></div>
+                <div class="card-title">市區購物 <span class="tag buy">必買</span></div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍S-PAL/AER</span> 伴手禮採買。</div>
+              <div class="story-box">
+                <div class="story-icon"><i class="fas fa-gift"></i></div>
+                <div><strong>必買推薦：</strong><br>1. <span class="text-highlight-buy">萩之月</span>：卡士達海綿蛋糕，全日本知名。<br>2. <span
+                    class="text-highlight-buy">喜久福</span>：鮮奶油大福，動漫《咒術迴戰》五條悟推薦。<br>3. <span
+                    class="text-highlight-buy">毛豆泥奶昔</span>：仙台獨有的味道。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">14:00</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hokushin+Sushi+Sendai+Station" target="_blank"
+              class="daily-card type-food">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-fish"></i></div>
+                <div class="card-title">Hokushin Sushi</div>
+              </div>
+              <div class="card-desc"><span class="location-tag">📍仙台站3F</span> 站內立食壽司，最後衝刺。</div>
+            </a>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">15:50</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-train"></i></div>
+                <div class="card-title">前往仙台機場</div>
+              </div>
+              <div class="transport-detail">機場線 15:50 發 (27分)</div>
+            </div>
+          </div>
+        </div>
+        <div class="itinerary-item">
+          <div class="time-col">
+            <div class="time-text">18:50</div>
+          </div>
+          <div class="time-dot"></div>
+          <div class="content-col">
+            <div class="daily-card type-transport">
+              <div class="card-header">
+                <div class="card-icon"><i class="fas fa-plane-departure"></i></div>
+                <div class="card-title">起飛 IT773</div>
+              </div>
+              <div class="transport-detail">返回高雄 KHH</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+      const navItems = document.querySelectorAll('nav li');
+      navItems.forEach(item => item.classList.remove('active'));
+      const targetContent = document.getElementById(tabId);
+      if (targetContent) {
+        targetContent.classList.add('active');
+      } else {
+        console.warn('Tab content not found for ID:', tabId);
+        return;
+      }
+      const activeIndex = Array.from(navItems).findIndex(item => {
+        const onclickVal = item.getAttribute('onclick');
+        return onclickVal && onclickVal.includes(`'${tabId}'`);
+      });
+      if (activeIndex >= 0) {
+        const activeItem = navItems[activeIndex];
+        activeItem.classList.add('active');
+        const navUl = document.querySelector('nav ul');
+        if (navUl && activeItem) {
+          const scrollLeft = activeItem.offsetLeft - (navUl.offsetWidth / 2) + (activeItem.offsetWidth / 2);
+          navUl.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+
+</html>
